@@ -28,9 +28,9 @@ jobs:
           version: ~12
       - name: Compile
         run: pnpm -r run compile
-      - name: Generate TypeDoc pages
+      - name: Generate the TypeDoc pages
         run: pnpm run docs
-      - name: Deploy to GitHub Pages
+      - name: Deploy the docs to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
