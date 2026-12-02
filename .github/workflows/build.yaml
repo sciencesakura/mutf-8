@@ -39,5 +39,5 @@ jobs:
       - uses: pnpm/setup@v3
         with:
           version: ~12
-      - name: Run build
+      - name: Build and run the tests
         run: pnpm -r run build:ci
