@@ -1,6 +1,10 @@
 name: publish
 
-on: workflow_dispatch
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
 
 permissions:
   id-token: write
@@ -10,12 +14,34 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
-  publish:
+  verify-version:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify that the tag matches the package version
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          version=$(jq -r .version package.json)
+          echo "tag: $TAG_NAME, package version: $version"
+          if [[ "$TAG_NAME" != "v$version" ]]; then
+            echo "::error::Tag '$TAG_NAME' does not match package version '$version' (expected 'v$version')."
+            exit 1
+          fi
+
+  publish-packages:
+    needs: verify-version
+    if: >-
+      !cancelled() && (
+        needs.verify-version.result == 'success' ||
+        needs.verify-version.result == 'skipped'
+      )
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3
         with:
           version: ~12
-      - name: Publish packages
+      - name: Publish the packages to the public npm registry
         run: pnpm -r publish
