@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - ci: migrate from jdx/mise-action to pnpm/setup (https://github.com/sciencesakura/mutf-8/pull/106).
 - build: change the node version file referenced by mise to package.json (https://github.com/sciencesakura/mutf-8/pull/107).
+- build(deps): bump vite from 8.3.1 to 8.3.4 (https://github.com/sciencesakura/mutf-8/pull/108).
+- build(deps): bump markdown-it from 14.3.2 to 14.3.3 (https://github.com/sciencesakura/mutf-8/pull/109).
+- build(deps-dev): bump vitest from 5.0.3 to 5.0.5 (https://github.com/sciencesakura/mutf-8/pull/111).
+- ci: publish packages automatically via GitHub Actions (https://github.com/sciencesakura/mutf-8/pull/118).
+- build(deps-dev): bump npm-run-all2 from 9.0.3 to 9.0.4 (https://github.com/sciencesakura/mutf-8/pull/112).
+- build(deps-dev): bump rimraf from 6.1.3 to 6.1.4 (https://github.com/sciencesakura/mutf-8/pull/114).
 
 ## [1.2.5] - 2026-10-03
 ### Changed
