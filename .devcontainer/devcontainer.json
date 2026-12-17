@@ -2,6 +2,9 @@
   "name": "${localWorkspaceFolderBasename}.dev",
   "image": "node:26-alpine",
   "remoteUser": "node",
+  "remoteEnv": {
+    "GROOVY_VERSION": "6.0.1"
+  },
   "postCreateCommand": ".devcontainer/onCreateCommand.sh",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {

@@ -6,7 +6,6 @@ sudo apk update
 sudo apk add --no-cache openjdk21-jdk
 
 # https://groovy.apache.org/download.html
-GROOVY_VERSION=5.1.3
 curl -sL -O "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-$GROOVY_VERSION.zip"
 sudo unzip -o -q "apache-groovy-binary-$GROOVY_VERSION.zip" -d /opt
 sudo ln -s "/opt/groovy-$GROOVY_VERSION/bin/grape"     /usr/local/bin/
