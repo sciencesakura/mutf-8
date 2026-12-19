@@ -37,6 +37,35 @@ describe("MUtf8Decoder.decode()", () => {
     expect(decoder.decode(src)).toBe("Hello\ufeffHello");
   });
 
+  test("when stream is true, the decoder ignores U+FEFF only at the beginning of the stream", () => {
+    const decoder = new MUtf8Decoder();
+    expect(decoder.decode(new Uint8Array([0xef, 0xbb, 0xbf, 0x41]), { stream: true })).toBe("A");
+    expect(decoder.decode(new Uint8Array([0xef, 0xbb, 0xbf, 0x42]), { stream: true })).toBe("\ufeffB");
+    expect(decoder.decode(new Uint8Array([0xef, 0xbb, 0xbf, 0x43]))).toBe("\ufeffC");
+    // a new stream starts after the end of the previous stream
+    expect(decoder.decode(new Uint8Array([0xef, 0xbb, 0xbf, 0x44]), { stream: true })).toBe("D");
+  });
+
+  test("when stream is true, the decoder ignores U+FEFF split across chunks at the beginning of the stream", () => {
+    const decoder = new MUtf8Decoder();
+    expect(decoder.decode(new Uint8Array([0xef]), { stream: true })).toBe("");
+    expect(decoder.decode(new Uint8Array([0xbb]), { stream: true })).toBe("");
+    expect(decoder.decode(new Uint8Array([0xbf, 0x41]), { stream: true })).toBe("A");
+  });
+
+  test("when stream is true, the decoder retains U+FEFF following an empty chunk", () => {
+    const decoder = new MUtf8Decoder();
+    expect(decoder.decode(new Uint8Array([]), { stream: true })).toBe("");
+    expect(decoder.decode(new Uint8Array([0xef, 0xbb, 0xbf, 0x41]), { stream: true })).toBe("A");
+    expect(decoder.decode(new Uint8Array([0x42, 0xef, 0xbb, 0xbf]), { stream: true })).toBe("B\ufeff");
+  });
+
+  test("when ignoreBOM is true and stream is true, the decoder retains U+FEFF", () => {
+    const decoder = new MUtf8Decoder("mutf-8", { ignoreBOM: true });
+    expect(decoder.decode(new Uint8Array([0xef, 0xbb, 0xbf, 0x41]), { stream: true })).toBe("\ufeffA");
+    expect(decoder.decode(new Uint8Array([0xef, 0xbb, 0xbf, 0x42]))).toBe("\ufeffB");
+  });
+
   test("when fatal is true, an invalid byte sequence causes a TypeError", () => {
     const decoder = new MUtf8Decoder("mutf-8", { fatal: true });
     expect(decoder.fatal).toBe(true);

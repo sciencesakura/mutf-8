@@ -52,12 +52,12 @@ export class MUtf8DecoderStream extends TransformStream<AllowSharedBufferSource,
   }
 
   /**
-   * Indicates whether the decoder ignores Byte Order Marks.
+   * Indicates whether the decoder keeps the Byte Order Mark in the decoded output.
    *
-   * When `true`, BOM bytes (0xEF 0xBB 0xBF) at the beginning of input are silently ignored. When `false`, they are
-   * treated as regular characters.
+   * When `false`, BOM bytes (0xEF 0xBB 0xBF) at the beginning of the stream are stripped. When `true`, they are decoded
+   * as a regular character (U+FEFF).
    *
-   * @returns `true` if BOM should be ignored, otherwise `false`
+   * @returns `true` if the BOM is kept in the output, otherwise `false`
    */
   get ignoreBOM(): boolean {
     return this.#decoder.ignoreBOM;
