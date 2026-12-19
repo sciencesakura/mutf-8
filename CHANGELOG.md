@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - build: update Biome JSON Schema version (https://github.com/sciencesakura/mutf-8/pull/122).
 - build: bump Groovy from 5.1.3 to 6.0.1 (https://github.com/sciencesakura/mutf-8/pull/123).
 
+### Fixed
+- fix: avoid stack overflow when decoding large inputs (https://github.com/sciencesakura/mutf-8/pull/125).
+
 ## [1.2.5] - 2026-10-03
 ### Changed
 - Bump actions/setup-node from 6 to 7 (https://github.com/sciencesakura/mutf-8/pull/84).
