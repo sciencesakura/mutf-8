@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - build: bump Node.js from 24 to 26 (https://github.com/sciencesakura/mutf-8/pull/121).
 - build: update Biome JSON Schema version (https://github.com/sciencesakura/mutf-8/pull/122).
 - build: bump Groovy from 5.1.3 to 6.0.1 (https://github.com/sciencesakura/mutf-8/pull/123).
+- ci: fix the lockfile path filter in the build workflow (https://github.com/sciencesakura/mutf-8/pull/128).
 
 ### Fixed
 - fix: avoid stack overflow when decoding large inputs (https://github.com/sciencesakura/mutf-8/pull/125).
