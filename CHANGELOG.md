@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - fix: avoid stack overflow when decoding large inputs (https://github.com/sciencesakura/mutf-8/pull/125).
+- fix: flush incomplete trailing bytes in `MUtf8DecoderStream` (https://github.com/sciencesakura/mutf-8/pull/127).
 
 ## [1.2.5] - 2026-10-03
 ### Changed
