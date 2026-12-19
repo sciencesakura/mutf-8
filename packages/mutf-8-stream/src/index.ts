@@ -74,6 +74,13 @@ export class MUtf8DecoderStream extends TransformStream<AllowSharedBufferSource,
       transform: (chunk, controller) => {
         controller.enqueue(decoder.decode(chunk, { stream: true }));
       },
+      flush: (controller) => {
+        // Decode the remaining bytes as the end of the input.
+        const rest = decoder.decode(new Uint8Array(0));
+        if (rest) {
+          controller.enqueue(rest);
+        }
+      },
     });
     this.#decoder = decoder;
   }

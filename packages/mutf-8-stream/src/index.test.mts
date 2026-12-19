@@ -47,6 +47,30 @@ describe("MUtf8DecoderStream", () => {
     const decodingStream = new Blob([new Uint8Array([0x61, 0x80, 0x62])]).stream().pipeThrough(decoder);
     await expect(readAll(decodingStream)).resolves.toBe("a\ufffdb");
   });
+
+  const incompleteEndings = [
+    { input: [0x61, 0xc0], expected: "a\ufffd" },
+    { input: [0x61, 0xe0], expected: "a\ufffd" },
+    { input: [0x61, 0xe0, 0x80], expected: "a\ufffd\ufffd" },
+  ];
+
+  test.each(incompleteEndings)(
+    "when fatal is true, an incomplete byte sequence at the end of the stream $input causes a TypeError",
+    async ({ input }) => {
+      const decoder = new MUtf8DecoderStream("mutf-8", { fatal: true });
+      const decodingStream = new Blob([new Uint8Array(input)]).stream().pipeThrough(decoder);
+      await expect(readAll(decodingStream)).rejects.toThrow(TypeError);
+    },
+  );
+
+  test.each(incompleteEndings)(
+    "when fatal is false, an incomplete byte sequence at the end of the stream $input is replaced by U+FFFD",
+    async ({ input, expected }) => {
+      const decoder = new MUtf8DecoderStream("mutf-8", { fatal: false });
+      const decodingStream = new Blob([new Uint8Array(input)]).stream().pipeThrough(decoder);
+      await expect(readAll(decodingStream)).resolves.toBe(expected);
+    },
+  );
 });
 
 describe("MUtf8EncoderStream", () => {
