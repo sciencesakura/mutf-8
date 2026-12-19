@@ -21,10 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - build: update Biome JSON Schema version (https://github.com/sciencesakura/mutf-8/pull/122).
 - build: bump Groovy from 5.1.3 to 6.0.1 (https://github.com/sciencesakura/mutf-8/pull/123).
 - ci: fix the lockfile path filter in the build workflow (https://github.com/sciencesakura/mutf-8/pull/128).
+- build: bump cpx2 from 9.0.3 to 9.1.1 (https://github.com/sciencesakura/mutf-8/pull/131).
 
 ### Fixed
 - fix: avoid stack overflow when decoding large inputs (https://github.com/sciencesakura/mutf-8/pull/125).
 - fix: flush incomplete trailing bytes in `MUtf8DecoderStream` (https://github.com/sciencesakura/mutf-8/pull/127).
+- fix: strip the BOM only at the beginning of the stream (https://github.com/sciencesakura/mutf-8/pull/130).
 
 ## [1.2.5] - 2026-10-03
 ### Changed
