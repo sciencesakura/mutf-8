@@ -27,10 +27,10 @@ export interface TextDecoderOptions {
   fatal?: boolean;
 
   /**
-   * Whether to ignore the Byte Order Mark (BOM) at the beginning of the input.
+   * Whether to keep the Byte Order Mark (BOM) at the beginning of the input in the decoded output.
    *
-   * When `false`, a BOM (0xEF 0xBB 0xBF) at the start of the input is treated as a zero-width non-breaking space
-   * character. When `true`, the BOM is silently ignored and not included in the decoded output.
+   * When `false`, a BOM (0xEF 0xBB 0xBF) at the start of the input is stripped and not included in the decoded output.
+   * When `true`, the BOM is not treated specially and is decoded as U+FEFF (zero-width no-break space).
    *
    * @defaultValue `false`
    *
@@ -132,6 +132,12 @@ export class MUtf8Decoder {
 
   #leavingsLength = 0;
 
+  // Whether the first code point of the current stream has already been decoded.
+  #bomSeen = false;
+
+  // Whether the previous `decode` call was made with `stream: true`.
+  #streaming = false;
+
   /**
    * The encoding name for this decoder.
    *
@@ -156,12 +162,12 @@ export class MUtf8Decoder {
   }
 
   /**
-   * Indicates whether the decoder ignores Byte Order Marks.
+   * Indicates whether the decoder keeps the Byte Order Mark in the decoded output.
    *
-   * When `true`, BOM bytes (0xEF 0xBB 0xBF) at the beginning of input are silently ignored. When `false`, they are
-   * treated as regular characters.
+   * When `false`, BOM bytes (0xEF 0xBB 0xBF) at the beginning of input are stripped. When `true`, they are decoded as
+   * a regular character (U+FEFF).
    *
-   * @returns `true` if BOM should be ignored, otherwise `false`
+   * @returns `true` if the BOM is kept in the output, otherwise `false`
    */
   get ignoreBOM(): boolean {
     return this.#ignoreBOM;
@@ -199,6 +205,11 @@ export class MUtf8Decoder {
    */
   decode(input: AllowSharedBufferSource, options: TextDecodeOptions = {}): string {
     const stream = options.stream ?? false;
+    if (!this.#streaming) {
+      // A new stream starts.
+      this.#bomSeen = false;
+    }
+    this.#streaming = stream;
     const bytes = this.#toU8Array(input);
     const length = bytes.length;
     const codes = new Array<number>(length);
@@ -248,14 +259,20 @@ export class MUtf8Decoder {
           bp -= 2;
           continue;
         }
-        if (bp === 3 && b1 === 0xef && b2 === 0xbb && b3 === 0xbf && !this.ignoreBOM) {
-          // skip BOM `EF BB BF`
-          continue;
+        if (!this.#bomSeen && cp === 0 && b1 === 0xef && b2 === 0xbb && b3 === 0xbf) {
+          this.#bomSeen = true;
+          if (!this.#ignoreBOM) {
+            // skip BOM `EF BB BF` at the beginning of the stream
+            continue;
+          }
         }
         codes[cp++] = ((b1 & 0x0f) << 12) | ((b2 & 0x3f) << 6) | (b3 & 0x3f);
       } else {
         codes[cp++] = this.#handleError();
       }
+    }
+    if (cp) {
+      this.#bomSeen = true;
     }
     return this.#fromCharCodes(codes, cp);
   }
@@ -298,6 +315,7 @@ export class MUtf8Decoder {
   }
 
   #handleError(): number {
+    this.#bomSeen = true;
     if (this.fatal) {
       throw new TypeError("MUtf8Decoder.decode: Decoding failed.");
     }

@@ -48,6 +48,24 @@ describe("MUtf8DecoderStream", () => {
     await expect(readAll(decodingStream)).resolves.toBe("a\ufffdb");
   });
 
+  test("when ignoreBOM is false, the decoder ignores U+FEFF only at the beginning of the stream", async () => {
+    const decoder = new MUtf8DecoderStream("mutf-8", { ignoreBOM: false });
+    const writer = decoder.writable.getWriter();
+    writer.write(new Uint8Array([0xef, 0xbb, 0xbf, 0x41]));
+    writer.write(new Uint8Array([0xef, 0xbb, 0xbf, 0x42]));
+    writer.close();
+    await expect(readAll(decoder.readable)).resolves.toBe("A\ufeffB");
+  });
+
+  test("when ignoreBOM is true, the decoder retains U+FEFF", async () => {
+    const decoder = new MUtf8DecoderStream("mutf-8", { ignoreBOM: true });
+    const writer = decoder.writable.getWriter();
+    writer.write(new Uint8Array([0xef, 0xbb, 0xbf, 0x41]));
+    writer.write(new Uint8Array([0xef, 0xbb, 0xbf, 0x42]));
+    writer.close();
+    await expect(readAll(decoder.readable)).resolves.toBe("\ufeffA\ufeffB");
+  });
+
   const incompleteEndings = [
     { input: [0x61, 0xc0], expected: "a\ufffd" },
     { input: [0x61, 0xe0], expected: "a\ufffd" },
