@@ -257,7 +257,20 @@ export class MUtf8Decoder {
         codes[cp++] = this.#handleError();
       }
     }
-    return String.fromCharCode(...(cp === codes.length ? codes : codes.slice(0, cp)));
+    return this.#fromCharCodes(codes, cp);
+  }
+
+  #fromCharCodes(codes: number[], length: number): string {
+    // Calling `String.fromCharCode` with too many arguments causes a stack overflow, so convert in chunks.
+    const chunkSize = 0x2000;
+    if (length <= chunkSize) {
+      return String.fromCharCode(...(length === codes.length ? codes : codes.slice(0, length)));
+    }
+    let result = "";
+    for (let i = 0; i < length; i += chunkSize) {
+      result += String.fromCharCode(...codes.slice(i, Math.min(i + chunkSize, length)));
+    }
+    return result;
   }
 
   #toU8Array(input: AllowSharedBufferSource): Uint8Array {

@@ -82,6 +82,18 @@ describe("MUtf8Decoder.decode()", () => {
     expect(decoder.decode(new Uint8Array([0x54, 0x73, 0x63, 0x68, 0xc3]), { stream: false })).toBe("Tsch\ufffd");
     expect(decoder.decode(new Uint8Array([0xbc, 0x73, 0x73]))).toBe("\ufffdss");
   });
+
+  test("decode a large byte sequence of 1-byte characters", () => {
+    const decoder = new MUtf8Decoder();
+    const text = "A".repeat(1_000_000);
+    expect(decoder.decode(new MUtf8Encoder().encode(text))).toBe(text);
+  });
+
+  test("decode a large byte sequence of 3-byte characters", () => {
+    const decoder = new MUtf8Decoder();
+    const text = "あ".repeat(1_000_000);
+    expect(decoder.decode(new MUtf8Encoder().encode(text))).toBe(text);
+  });
 });
 
 describe("MUtf8Decoder.decode() with different types", () => {
