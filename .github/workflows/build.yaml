@@ -8,7 +8,7 @@ on:
       - 'biome.json'
       - 'package.json'
       - 'packages/**'
-      - 'pnpm-lock.json'
+      - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'tsconfig.json'
   push:
@@ -20,7 +20,7 @@ on:
       - 'biome.json'
       - 'package.json'
       - 'packages/**'
-      - 'pnpm-lock.json'
+      - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'tsconfig.json'
 
