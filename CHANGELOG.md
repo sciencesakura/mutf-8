@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci: publish packages automatically via GitHub Actions (https://github.com/sciencesakura/mutf-8/pull/118).
 - build(deps-dev): bump npm-run-all2 from 9.0.3 to 9.0.4 (https://github.com/sciencesakura/mutf-8/pull/112).
 - build(deps-dev): bump rimraf from 6.1.3 to 6.1.4 (https://github.com/sciencesakura/mutf-8/pull/114).
+- build(deps-dev): bump @biomejs/biome from 2.5.15 to 2.6.9 (https://github.com/sciencesakura/mutf-8/pull/115).
+- build(deps-dev): bump vitest from 6.0.5 to 5.1.2 (https://github.com/sciencesakura/mutf-8/pull/116).
+- build: bump Node.js from 24 to 26 (https://github.com/sciencesakura/mutf-8/pull/121).
+- build: update Biome JSON Schema version (https://github.com/sciencesakura/mutf-8/pull/122).
+- build: bump Groovy from 5.1.3 to 6.0.1 (https://github.com/sciencesakura/mutf-8/pull/123).
 
 ## [1.2.5] - 2026-10-03
 ### Changed
