@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.2.6] - 2026-12-20
 ### Changed
 - ci: migrate from jdx/mise-action to pnpm/setup (https://github.com/sciencesakura/mutf-8/pull/106).
 - build: change the node version file referenced by mise to package.json (https://github.com/sciencesakura/mutf-8/pull/107).
@@ -16,12 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - build(deps-dev): bump npm-run-all2 from 9.0.3 to 9.0.4 (https://github.com/sciencesakura/mutf-8/pull/112).
 - build(deps-dev): bump rimraf from 6.1.3 to 6.1.4 (https://github.com/sciencesakura/mutf-8/pull/114).
 - build(deps-dev): bump @biomejs/biome from 2.5.15 to 2.6.9 (https://github.com/sciencesakura/mutf-8/pull/115).
-- build(deps-dev): bump vitest from 6.0.5 to 5.1.2 (https://github.com/sciencesakura/mutf-8/pull/116).
+- build(deps-dev): bump vitest from 5.0.5 to 5.1.2 (https://github.com/sciencesakura/mutf-8/pull/116).
 - build: bump Node.js from 24 to 26 (https://github.com/sciencesakura/mutf-8/pull/121).
 - build: update Biome JSON Schema version (https://github.com/sciencesakura/mutf-8/pull/122).
 - build: bump Groovy from 5.1.3 to 6.0.1 (https://github.com/sciencesakura/mutf-8/pull/123).
 - ci: fix the lockfile path filter in the build workflow (https://github.com/sciencesakura/mutf-8/pull/128).
 - build: bump cpx2 from 9.0.3 to 9.1.1 (https://github.com/sciencesakura/mutf-8/pull/131).
+- build(deps): bump cross-spawn from 7.0.6 to 7.1.2 (https://github.com/sciencesakura/mutf-8/pull/119).
+- build(deps): bump vite from 8.3.4 to 8.4.4 (https://github.com/sciencesakura/mutf-8/pull/120).
 
 ### Fixed
 - fix: avoid stack overflow when decoding large inputs (https://github.com/sciencesakura/mutf-8/pull/125).
